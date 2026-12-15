@@ -30,6 +30,15 @@ whole front of a release.
   one instead of answering 502. Measured: 400 of 400 requests succeeded while
   each of two copies was stopped and started in turn, and with both down a
   waiting request was answered 0.3 s after one came back.
+- **`api` and `web` are plain service names, so they must only ever mean this
+  app's own containers.** Docker answers a name from every network the asking
+  container is on. Never put this gateway, or anything that looks up `api` or
+  `web`, on a network another app's containers also join: compose names each
+  service on every network it joins, so the other app's `web` or `api`
+  becomes an answer too. That happened once (2026-12-15, Specbook's shared
+  edge network): one app's domain served another app's site for 16 days.
+  Specbook now gives each environment networks of its own
+  (Specbook `docs/app-networks.md`); a hand-made setup must do the same.
 - **Body limit** on `/api`: 64 MB (each route keeps its own, smaller one).
 - **The visitor's address**: `X-Forwarded-For` is replaced with `{client_ip}`,
   which the api reads with `TRUST_PROXY=true`. That is the peer's address, or
