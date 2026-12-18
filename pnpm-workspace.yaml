@@ -22,8 +22,17 @@ overrides:
   # call; checked with `expo export` and `nest build`. basic-ftp is reached
   # only through release-it's proxy-agent (ftp:// PAC URLs, unused here).
   'glob@>=9 <14.0.2': 14.0.6
-  'minimatch@>=7 <11.0.1': 11.0.9
+  'minimatch@>=7 <11.0.1': 11.0.13
   'basic-ftp@<6.2.4': 6.2.6
+  # Dev tooling only (pnpm audit, 2026-12-18). cross-spawn: Windows
+  # command/argument injection, reached through git-cliff's execa. terser:
+  # sourcemap sourcesContent leak, reached through the Nest CLI's webpack
+  # (unused: nest build runs tsc). minimatch 11.0.10+ fixes the proto-key
+  # cache bypass, so the pin above moved to 11.0.13 and the Nest CLI's own
+  # exact 11.0.9 is lifted too.
+  'minimatch@>=11.0.6 <11.0.10': 11.0.13
+  'cross-spawn@>=7 <7.1.1': ^7.1.2
+  'terser@>=5 <5.51.3': ^5.51.4
   # Floors, not pins: the MCP SDK's hono (api runtime: path, csrf and form
   # validation advisories) and Expo CLI's node-forge sat below their fixes
   # because the lockfile never moved them.
@@ -45,23 +54,23 @@ catalog:
   #  REPO TOOLING  (root devDependencies)
   #  Release automation, changelog, git hooks, commit linting, formatting.
   # ═══════════════════════════════════════════════════════════════════════
-  '@commitlint/cli': 21.2.4
-  '@commitlint/config-conventional': 21.2.4
+  '@commitlint/cli': 21.3.0
+  '@commitlint/config-conventional': 21.3.0
   git-cliff: 2.14.2
   husky: 9.1.7
-  release-it: 21.1.3
+  release-it: 21.3.0
 
   # ═══════════════════════════════════════════════════════════════════════
   #  SHARED TOOLCHAIN  (TS / lint / test — used by every package)
   # ═══════════════════════════════════════════════════════════════════════
   typescript: 7.0.2
-  oxlint: 1.95.0
-  oxlint-tsgolint: 7.0.2008
-  oxfmt: 0.80.0
-  '@types/node': 26.6.6
+  oxlint: 1.98.0
+  oxlint-tsgolint: 7.0.2009
+  oxfmt: 0.83.0
+  '@types/node': 26.6.12
   vitest: 5.1.2
   '@vitest/coverage-v8': 5.1.2
-  tsdown: 0.23.7 # library bundler for packages/*
+  tsdown: 0.23.10 # library bundler for packages/*
 
   # ═══════════════════════════════════════════════════════════════════════
   #  SHARED RUNTIME  (imported by both frontend and backend app code)
@@ -73,37 +82,37 @@ catalog:
   # ═══════════════════════════════════════════════════════════════════════
 
   # NestJS (on its own Node adapter)
-  '@nestjs/common': 12.6.0
-  '@nestjs/core': 12.6.0
+  '@nestjs/common': 12.7.2
+  '@nestjs/core': 12.7.2
   '@nestjs/cli': 12.0.15
   '@nestjs/config': 12.1.1
   '@nestjs/event-emitter': 12.0.3
   '@nestjs/jwt': 12.0.5
-  '@nestjs/platform-node': 12.6.0
-  '@nestjs/testing': 12.6.0
+  '@nestjs/platform-node': 12.7.2
+  '@nestjs/testing': 12.7.2
   '@nestjs/throttler': 6.8.0
   reflect-metadata: 0.2.2
   rxjs: 7.8.2
 
   # Queues / cache
   '@nestjs/bullmq': 12.0.2
-  bullmq: 6.7.10
-  ioredis: 6.1.0
+  bullmq: 6.7.15
+  ioredis: 6.2.0
 
   # Database (Drizzle + Postgres)
   drizzle-orm: 1.0.0-rc.6
   drizzle-kit: 1.0.0-rc.6
-  postgres: 4.1.1
+  postgres: 4.3.0
 
   # Auth
   bcryptjs: 3.0.3
-  jose: 6.2.18
+  jose: 6.3.1
 
   # MCP — agent access to a deployed instance, env-gated off
   '@modelcontextprotocol/sdk': 1.32.2
   # Telemetry (server) — error reporting + product analytics, env-gated no-ops
-  '@sentry/node': 11.17.0
-  posthog-node: 6.0.6
+  '@sentry/node': 11.27.0
+  posthog-node: 6.10.1
   # Logging (Pino)
   nestjs-pino: 5.3.2
   pino: 10.4.0
@@ -114,8 +123,8 @@ catalog:
   nestjs-i18n: 10.8.5
 
   # Object storage (S3-compatible: rustfs/MinIO/R2/S3 — see docs/storage.md)
-  '@aws-sdk/client-s3': 3.1176.0
-  '@aws-sdk/s3-request-presigner': 3.1176.0
+  '@aws-sdk/client-s3': 3.1191.0
+  '@aws-sdk/s3-request-presigner': 3.1191.0
   # ═══════════════════════════════════════════════════════════════════════
   #  FRONTEND  (apps/web)
   # ═══════════════════════════════════════════════════════════════════════
@@ -187,7 +196,7 @@ catalog:
   # ═══════════════════════════════════════════════════════════════════════
   #  E2E  (apps/e2e)
   # ═══════════════════════════════════════════════════════════════════════
-  '@playwright/test': 1.65.1
+  '@playwright/test': 1.66.0
 # ---------------------------------------------------------------------------
 # Named catalogs — version groups that can't share the default catalog.
 # ---------------------------------------------------------------------------
@@ -322,5 +331,4 @@ allowBuilds:
 minimumReleaseAge: 2880
 minimumReleaseAgeExcludePrune: true
 minimumReleaseAgeExclude:
-  - 'tinyexec@1.3.1'
   - rc9@3.1.0
