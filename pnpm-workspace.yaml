@@ -54,7 +54,7 @@ catalog:
   # ═══════════════════════════════════════════════════════════════════════
   #  SHARED TOOLCHAIN  (TS / lint / test — used by every package)
   # ═══════════════════════════════════════════════════════════════════════
-  typescript: 7.0.2
+  typescript: 7.1.2
   oxlint: 1.95.0
   oxlint-tsgolint: 7.0.2008
   oxfmt: 0.80.0
@@ -192,13 +192,14 @@ catalog:
 # Named catalogs — version groups that can't share the default catalog.
 # ---------------------------------------------------------------------------
 catalogs:
-  # TypeScript 6 for the workspaces whose tooling still needs the programmatic
-  # compiler API that TypeScript 7.0 does not ship: the Nest CLI (`nest build`,
-  # `nest start`) refuses 7.0 outright and expects the API back in 7.1.
-  # Mobile no longer needs it (Expo's ESLint was replaced by oxlint) and can
-  # move to `catalog:` on its own. Everything else is on the default
-  # catalog's TypeScript 7. Delete this catalog and move the consumers back to
-  # `catalog:` when @nestjs/cli accepts 7.x.
+  # TypeScript 6 for the two Nest apps (apps/api, apps/worker): the Nest CLI
+  # (`nest build`, `nest start`) drives the classic in-process compiler API
+  # (`ts.createProgram` and friends), which TypeScript 7 does not ship. 7.1
+  # added an API, but a new one (`typescript/sync`, `typescript/async`, talking
+  # to the native compiler over IPC), and @nestjs/cli 12.0.15 still refuses
+  # 7.1.2 (checked 2026-12-18). Everything else, mobile included, is on the
+  # default catalog's TypeScript 7. Delete this catalog and move the two apps
+  # back to `catalog:` when @nestjs/cli accepts 7.x.
   ts6:
     typescript: 6.0.3
 
@@ -324,3 +325,25 @@ minimumReleaseAgeExcludePrune: true
 minimumReleaseAgeExclude:
   - 'tinyexec@1.3.1'
   - rc9@3.1.0
+  - typescript@7.1.2
+  - '@typescript/typescript-aix-ppc64@7.1.2'
+  - '@typescript/typescript-android-arm64@7.1.2'
+  - '@typescript/typescript-darwin-arm64@7.1.2'
+  - '@typescript/typescript-darwin-x64@7.1.2'
+  - '@typescript/typescript-freebsd-arm64@7.1.2'
+  - '@typescript/typescript-freebsd-x64@7.1.2'
+  - '@typescript/typescript-linux-arm@7.1.2'
+  - '@typescript/typescript-linux-arm64@7.1.2'
+  - '@typescript/typescript-linux-loong64@7.1.2'
+  - '@typescript/typescript-linux-mips64el@7.1.2'
+  - '@typescript/typescript-linux-ppc64@7.1.2'
+  - '@typescript/typescript-linux-riscv64@7.1.2'
+  - '@typescript/typescript-linux-s390x@7.1.2'
+  - '@typescript/typescript-linux-x64@7.1.2'
+  - '@typescript/typescript-netbsd-arm64@7.1.2'
+  - '@typescript/typescript-netbsd-x64@7.1.2'
+  - '@typescript/typescript-openbsd-arm64@7.1.2'
+  - '@typescript/typescript-openbsd-x64@7.1.2'
+  - '@typescript/typescript-sunos-x64@7.1.2'
+  - '@typescript/typescript-win32-arm64@7.1.2'
+  - '@typescript/typescript-win32-x64@7.1.2'

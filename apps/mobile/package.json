@@ -98,6 +98,6 @@
     "@tailwindcss/postcss": "catalog:mobile",
     "@types/react": "catalog:mobile",
     "tailwindcss": "catalog:",
-    "typescript": "catalog:ts6"
+    "typescript": "catalog:"
   }
 }
