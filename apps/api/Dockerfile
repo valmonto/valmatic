@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
-FROM node:26.13.1-alpine AS base
-RUN npm install -g pnpm@11.25.0
+FROM node:26.15.0-alpine AS base
+RUN npm install -g pnpm@12.29.0
 # Before every `pnpm run`/`exec`, pnpm checks that node_modules still matches
 # the manifests by comparing file times. In this image the install runs on
 # manifests stamped 2000-01-01 (see the manifests stage) and the source lands
@@ -8,7 +8,7 @@ RUN npm install -g pnpm@11.25.0
 # manifest, start a full `pnpm install`, and then refuse to purge the filtered
 # node_modules without a TTY (ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY).
 # The install step in the builder is the source of truth here; skip the check.
-# pnpm 11 reads pnpm_config_*, not npm_config_*.
+# pnpm 11+ reads pnpm_config_*, not npm_config_*.
 ENV pnpm_config_verify_deps_before_run=false
 
 # --- Dependency manifests, nothing else ---
@@ -70,7 +70,7 @@ RUN --mount=type=cache,id=pnpm-store,target=/pnpm-store \
       --config.inject-workspace-packages=true
 
 # Production stage
-FROM node:26.13.1-alpine AS runner
+FROM node:26.15.0-alpine AS runner
 WORKDIR /app
 
 # Build identity, served by /health. Passed by the deploy workflow
