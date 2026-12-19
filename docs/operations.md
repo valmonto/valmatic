@@ -19,6 +19,9 @@ Cloudflare proxying the domain
 (anycast entry, edge TLS, cached assets — see
 [edge-protection.md](./edge-protection.md)).
 
+The Postgres version in the compose files and CI follows Specbook's managed
+database (PostgreSQL 18 today): change them together, never the boilerplate alone.
+
 What is already scale-ready, by design:
 
 - **api is stateless** — JWTs verify locally; sessions, rate limits and queues
