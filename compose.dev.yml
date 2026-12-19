@@ -1,10 +1,7 @@
 services:
   postgres:
-    # PostgreSQL 19 for new projects. The image keeps data under
-    # /var/lib/postgresql/<major>/docker, so a volume made by an older major
-    # starts EMPTY here (the old data stays beside it): move existing data with
-    # pg_upgrade or a dump/restore, never by changing this tag alone.
-    image: postgres:19.0
+    # Follows Specbook's managed database (PostgreSQL 18): change both together.
+    image: postgres:18.7
     container_name: vboilerplatedb
     environment:
       POSTGRES_USER: vboilerplate
