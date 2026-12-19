@@ -53,7 +53,8 @@ always-human override list.
 pnpm install
 cp .env.example .env && source .env
 docker compose -f compose.dev.yml up -d   # postgres + redis + rustfs
-pnpm --filter @pkg/database build && pnpm db:migrate
+pnpm --filter '@pkg/api...' build       # api + database (the seed runs api/dist)
+pnpm db:migrate
 pnpm db:seed
 pnpm dev
 ```
